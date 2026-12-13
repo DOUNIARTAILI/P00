@@ -2,6 +2,24 @@ import sys
 import string
 
 def parse_text(mystring: str):
+    """
+    Analyze a string and count its different character types.
+
+    Counts uppercase letters, lowercase letters, punctuation marks,
+    spaces, and digits in the given string.
+
+    Args:
+        mystring (str): The string to analyze.
+
+    Returns:
+        tuple: A tuple containing six integer values in the following order:
+            - Total number of characters
+            - Number of uppercase letters
+            - Number of lowercase letters
+            - Number of punctuation marks
+            - Number of whitespace characters
+            - Number of digits
+    """
     c_upper = 0
     c_lower = 0
     c_punct = 0
@@ -20,14 +38,23 @@ def parse_text(mystring: str):
             c_punct += 1
     return len(mystring), c_upper, c_lower, c_punct, c_space, c_digit
 
-# A tuple lets you group those related values into a single object and pass them around:
-# results = parse_text(mystring)
-# display_counters(results)
-# Without a tuple, you'd need something like:
-# total, upper, lower, punct, space, digit = parse_text(mystring)
-# display_counters(total, upper, lower, punct, space, digit)
 
-def displayCounters(results : tuple) :
+def displayCounters(results: tuple):
+    """
+    Display the character counts returned by parse_text().
+
+    Takes a tuple containing six character counts and prints
+    each result in a readable format.
+
+    Args:
+        results (tuple): A tuple of six integers returned by parse_text().
+
+    Raises:
+        AssertionError: If the tuple does not contain exactly six elements.
+
+    Returns:
+        None: The function prints the results without returning a value.
+    """
     if len(results) != 6 :
         raise AssertionError("An error occured")
     print(f"The text contains {results[0]} characters:")
@@ -38,22 +65,34 @@ def displayCounters(results : tuple) :
     print(f"{results[5]} digits")
 
 def main(argv):
+    """
+    Handle command-line arguments and execute the character counter.
+
+    Checks that no more than one text argument is provided.
+    If no argument is given, prompts the user to enter text
+    through standard input.
+
+    Calls parse_text() to count the characters and
+    displayCounters() to display the results.
+
+    Args:
+        argv (list): Command-line arguments, including the script name.
+
+    Raises:
+        AssertionError: If more than one text argument is provided.
+
+    Returns:
+        None: The function displays the results without returning a value.
+    """
     assert len(argv) <= 2, "more than one argument is provided"
     if len(argv) == 1:
         print("What is the text to count?")
         mystring = mystring = sys.stdin.readline()
     else:
         mystring = argv[1]
-    # solution 1:
+
     displayCounters(parse_text(mystring))
-    # solution 2 without using tuple:
-    # total, upper, lower, punct, space, digit = parse_text(mystring)
-    # print(f"The text contains {total} characters:")
-    # print(f"{upper} upper letters")
-    # print(f"{lower} lower letters")
-    # print(f"{punct} punctuation marks")
-    # print(f"{space} spaces")
-    # print(f"{digit} digits")
+    
     
 
 if __name__ == "__main__":
@@ -62,18 +101,3 @@ if __name__ == "__main__":
     except AssertionError as e:
         print(f"AssertionError: {e}")
 
-# On Linux/macOS, pressing Ctrl + D sends an EOF (End Of File) instead of a newline.
-# $ python building.py
-# What is the text to count?
-# Hello World!<Ctrl+D>
-# stores: ​‌
-# "Hello World!"​‌
-# without the trailing \n.
-# Now the counts become:
-# 12 characters total
-# 1 space
-# no extra newline counted as a space
-
-# Why does the subject mention this?
-# Because they expect you to use: sys.stdin.readline() instead of: input() 
-# input() automatically removes the final newline, so you would never count it.
